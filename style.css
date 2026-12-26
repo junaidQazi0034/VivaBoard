@@ -1,0 +1,7 @@
+body{font-family:'Source Sans 3',system-ui,sans-serif;font-size:1.05rem}
+h1,h2,.navbar-brand{font-family:'Bricolage Grotesque',system-ui,sans-serif}
+.narrow{max-width:760px}
+.name{border-left:6px solid #ffd84d;padding-left:.7rem}
+.pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.btn-primary{--bs-btn-bg:#3346c8;--bs-btn-border-color:#3346c8;--bs-btn-hover-bg:#26359e;--bs-btn-hover-border-color:#26359e}
+[hidden]{display:none!important}
