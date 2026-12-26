@@ -1,1 +1,147 @@
 
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VivaBoard</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<script>document.documentElement.dataset.bsTheme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'</script>
+<nav class="navbar navbar-expand-md bg-body-tertiary border-bottom"><div class="container"><a class="navbar-brand" href="#home">VivaBoard</a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Menu"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="menu"><ul class="navbar-nav ms-auto"><li class="nav-item"><a class="nav-link" href="#home">Post viva</a></li><li class="nav-item"><a class="nav-link" href="#reviews">Reviews</a></li><li class="nav-item"><a class="nav-link" href="#about">About</a></li><li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li><li class="nav-item"><a class="nav-link" href="#admin">Admin</a></li></ul></div></div></nav>
+<main class="container py-5">
+<section class="page narrow mx-auto" id="home" hidden><h1>Aap ka viva kaisa raha?</h1>
+<p class="text-body-secondary">Login ki zaroorat nahi. Ek message mein likhein, supervisor ka naam hum khud alag kar lein ge.</p>
+<form id="f" class="card card-body shadow-sm"><label class="form-label fw-semibold" for="m">Viva ka tajurba</label><textarea class="form-control mb-3" id="m" required minlength="20" maxlength="2000" placeholder="Sir Ahmed ne mera viva liya. Database normalization aur project flow ke sawal pooche..."></textarea>
+<label class="form-label fw-semibold" for="s">Supervisor ka naam (optional)</label><input class="form-control mb-3" id="s" maxlength="60" placeholder="Agar message mein naam na ho">
+<button class="btn btn-primary">Post review</button><p id="out" class="mt-3 mb-0" role="status"></p></form></section>
+<section class="page" id="reviews" hidden><h1>Viva reviews</h1><p class="text-body-secondary">Yeh students ki apni raye hain, tasdeeq shuda nahi.</p>
+<input class="form-control mb-3" id="q" type="search" aria-label="Supervisor ke naam se search" placeholder="Supervisor ka naam likh kar search karein"><div class="row row-cols-1 row-cols-md-2 g-4" id="list">Loading...</div></section>
+<section class="page" id="about" hidden><h1>Muhammad Junaid Qazi</h1>
+<p class="narrow">Software engineer and web developer with 3+ years of experience building robust, scalable web applications, front end and back end. BSc Computer Science. Available for freelance work.</p>
+<h2>Experience</h2><p><b>Freelance Developer</b>, 2021 to present. Custom web solutions for clients worldwide.<br><b>Intern Developer</b>, 2020 to 2021, at a software house.</p>
+<h2>Technical skills</h2><p>HTML5, CSS3, JavaScript, Bootstrap, PHP, Python, SQL, C# and ASP.NET, Flask, Tkinter, Git, GitHub, AI tools</p>
+<h2>Services</h2><p>Web development, bug fixing, admin panels and dashboards, documentation (SRS, design documents, user manuals) and project guidance.</p>
+<h2>Projects</h2><div class="row row-cols-1 row-cols-md-2 g-4"><div class="col"><article class="card h-100 shadow-sm"><div class="card-body"><h2 class="h5">E-commerce Platform</h2><p>Online store with products, cart and secure payments. PHP, MySQL, JavaScript</p></div></article></div><div class="col"><article class="card h-100 shadow-sm"><div class="card-body"><h2 class="h5">Inventory Management System</h2><p>Desktop inventory tracking with barcode scanning and reports. Python, Tkinter, SQLite</p></div></article></div><div class="col"><article class="card h-100 shadow-sm"><div class="card-body"><h2 class="h5">Hospital Management System</h2><p>Patient records, appointments and billing. PHP, MySQL, Bootstrap</p></div></article></div><div class="col"><article class="card h-100 shadow-sm"><div class="card-body"><h2 class="h5">Employee Management System</h2><p>HR data and attendance. ASP.NET, C#, SQL Server</p></div></article></div><div class="col"><article class="card h-100 shadow-sm"><div class="card-body"><h2 class="h5">Sentiment Analysis Tool</h2><p>Classifies customer review sentiment. Python, NLTK, Flask</p></div></article></div><div class="col"><article class="card h-100 shadow-sm"><div class="card-body"><h2 class="h5">Real Estate Portal</h2><p>Property listings, search filters and agents. PHP, MySQL, JavaScript</p></div></article></div></div></section>
+<section class="page narrow mx-auto" id="contact" hidden><h1>Contact</h1><div class="card card-body">
+<p class="pre">WhatsApp: <a href="https://wa.me/923074960034">+92 307 4960034</a>
+Email: <a href="mailto:m.junaidqazi34@gmail.com">m.junaidqazi34@gmail.com</a>
+GitHub: <a href="https://github.com/junaidQazi0034">junaidQazi0034</a>
+YouTube: <a href="https://www.youtube.com/@CodeDeveloper34">CodeDeveloper</a></p></div></section>
+<section class="page" id="admin" hidden><h1>Admin</h1><form id="lf" class="card card-body shadow-sm narrow"><label class="form-label fw-semibold" for="em">Email</label><input class="form-control mb-3" id="em" type="email" required autocomplete="username"><label class="form-label fw-semibold" for="p">Password</label><input class="form-control mb-3" id="p" type="password" required autocomplete="current-password"><button class="btn btn-primary">Log in</button><p id="lout" class="mt-3 mb-0" role="status"></p></form>
+<section id="panel" hidden><button id="bye" class="btn btn-outline-secondary mb-3">Log out</button><p id="msg" role="status"></p><div class="row row-cols-1 row-cols-md-2 g-4" id="alist"></div></section></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+// Supabase > Project Settings > API se yeh do values yahan paste karein
+const SUPABASE_URL = '';
+const SUPABASE_KEY = ''; // sirf anon / publishable key, service_role kabhi nahi
+const db = SUPABASE_URL && window.supabase ? supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+
+const TITLES = { sir: 'Sir', maam: "Ma'am", mam: "Ma'am", madam: "Ma'am", miss: 'Miss', dr: 'Dr.', prof: 'Prof.', mr: 'Mr.', ms: 'Ms.', mrs: 'Mrs.' };
+const STOP = new Set(('ne nay na n ka ki ke ko se say sy sahab sahib sahiba saab mera meri mere mujh mujhe muj hamara aj aaj kal was is took asked and the a an my me in of for with viva tha thi hai hain bht bohat very bahut nice good question questions').split(' '));
+const cap = w => w[0].toUpperCase() + w.slice(1).toLowerCase();
+
+function nameFrom(text) {
+  const words = [];
+  for (const part of String(text).trim().split(/\s+/)) {
+    const w = part.replace(/[^\p{L}'.-]/gu, '').replace(/[.'-]+$/, '');
+    if (!w || STOP.has(w.toLowerCase())) break;
+    words.push(cap(w));
+    if (words.length === 3 || /[,.:;!?\n]$/.test(part)) break;
+  }
+  return words.join(' ');
+}
+function format(title, name) {
+  const key = name.toLowerCase().replace(/\s+/g, ' ').trim();
+  if (key.length < 2) return null;
+  return { name: (title ? title + ' ' : '') + name, key };
+}
+const HON = /(?<![\p{L}])(sir|ma'?am|madam|miss|dr|prof|mrs|mr|ms)(?![\p{L}'])\.?\s+/giu;
+function extractSupervisor(message, typed) {
+  const sources = typed ? [typed] : [];
+  if (!typed) {
+    const label = /supervisor(?:\s*name)?\s*(?:is\s|:|=|-|ka\s+na+m\s)\s*(.+)/iu.exec(message);
+    if (label) sources.push(label[1]);
+  }
+  for (const src of sources.concat(typed ? [] : [message])) {
+    for (const m of src.matchAll(HON)) {
+      const name = nameFrom(src.slice(m.index + m[0].length));
+      const out = name && format(TITLES[m[1].toLowerCase().replace("'", '')], name);
+      if (out) return out;
+    }
+    if (src !== message) { const n = nameFrom(src); const out = n && format('', n); if (out) return out; }
+  }
+  return null;
+}
+
+function card(r, isAdmin) {
+  const make = (tag, cls, text = '') => Object.assign(document.createElement(tag), { className: cls, textContent: text });
+  const col = make('div', 'col'), box = make('article', 'card h-100 shadow-sm'), body = make('div', 'card-body d-flex flex-column');
+  body.append(make('h2', 'h4 name', r.supervisor), make('p', 'pre flex-grow-1', r.description),
+    make('small', 'text-body-secondary', new Date(r.created_at).toLocaleDateString('en-GB', { dateStyle: 'medium' })));
+  if (isAdmin) {
+    const b = make('button', 'btn btn-sm btn-outline-danger mt-3 align-self-start', 'Delete review');
+    b.onclick = async () => {
+      if (!confirm('Yeh review delete karein?')) return;
+      const { data, error } = await db.from('reviews').update({ deleted: true }).eq('id', r.id).select('id');
+      if (error || !data.length) msg.textContent = 'Delete nahi ho saka. Admin email se dobara login karein.';
+      else { col.remove(); msg.textContent = 'Review delete ho gaya.'; }
+    };
+    body.append(b);
+  }
+  box.append(body); col.append(box);
+  return col;
+}
+async function load(box, search, isAdmin) {
+  if (!db) { box.textContent = 'Database abhi connect nahi hua.'; return; }
+  const like = '%' + search.trim().replace(/[\\%_]/g, '\\$&') + '%';
+  const { data, error } = await db.from('reviews').select('id,supervisor,description,created_at')
+    .eq('deleted', false).ilike('supervisor', like).order('created_at', { ascending: false }).limit(200);
+  if (error) { box.textContent = 'Reviews load nahi ho sake.'; return; }
+  box.replaceChildren(...data.map(r => card(r, isAdmin)));
+  if (!data.length) box.textContent = search ? 'Is naam ka koi review nahi mila.' : 'Abhi koi review nahi.';
+}
+f.onsubmit = async e => {
+  e.preventDefault();
+  const message = m.value.trim(), typed = s.value.trim();
+  if (!db) return void (out.textContent = 'Database abhi connect nahi hua.');
+  if (message.length < 20) return void (out.textContent = 'Message kam az kam 20 characters ka likhein.');
+  const sup = extractSupervisor(message, typed);
+  if (!sup) { out.textContent = 'Supervisor ka naam samajh nahi aaya. Naam wale box mein likh dein.'; return s.focus(); }
+  const button = f.querySelector('button'); button.disabled = true;
+  const { error } = await db.from('reviews').insert({ supervisor: sup.name, description: message });
+  button.disabled = false;
+  if (!error) { f.reset(); out.textContent = 'Review post ho gaya: ' + sup.name; return; }
+  out.textContent = error.code === '23505' ? 'Yeh message pehle hi post ho chuka hai.'
+    : error.code === '23514' ? 'Message ya naam qabool nahi hua. Na-munasib alfaz hata dein.'
+    : 'Post nahi ho saka. Thori dair baad try karein.';
+};
+async function adminView() {
+  const signedIn = db && (await db.auth.getSession()).data.session;
+  lf.hidden = !!signedIn; panel.hidden = !signedIn;
+  if (signedIn) load(alist, '', true);
+}
+lf.onsubmit = async e => {
+  e.preventDefault();
+  if (!db) return void (lout.textContent = 'Database abhi connect nahi hua.');
+  const { error } = await db.auth.signInWithPassword({ email: em.value, password: p.value });
+  lout.textContent = error ? 'Email ya password ghalat hai.' : '';
+  if (!error) { lf.reset(); adminView(); }
+};
+bye.onclick = async () => { await db.auth.signOut(); adminView(); };
+let timer;
+q.oninput = () => { clearTimeout(timer); timer = setTimeout(() => load(list, q.value), 300); };
+function route() {
+  const name = document.querySelector('.page' + (/^#\w+$/.test(location.hash) ? location.hash : '#home')) ? location.hash.slice(1) || 'home' : 'home';
+  document.querySelectorAll('.page').forEach(x => x.hidden = x.id !== name);
+  document.querySelectorAll('.nav-link').forEach(a => a.classList.toggle('active', a.hash === '#' + name));
+  document.getElementById('menu').classList.remove('show');
+  if (name === 'reviews') load(list, q.value);
+  if (name === 'admin') adminView();
+}
+addEventListener('hashchange', route);
+route();
+</script>
+</body></html>
